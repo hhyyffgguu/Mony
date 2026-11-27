@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إلى مونتي ❤️ | دبدوبتي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-start: #1a0b12;
+            --bg-end: #2d111e;
+            --card-glass: rgba(38, 15, 27, 0.82);
+            --rose-primary: #ff6b9d;
+            --rose-soft: #ffc2d1;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: radial-gradient(circle at top right, #3a1426 0%, var(--bg-end) 45%, var(--bg-start) 100%);
+            color: #fff5f8;
+            min-height: 100vh;
+            margin: 0;
+            overflow-x: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        /* طبقة بتلات الساكورا والقلوب المتساقطة */
+        .sakura-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -40px;
+            opacity: 0;
+            animation: fallSakura linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fallSakura {
+            0% {
+                transform: translateY(-20px) translateX(0) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.85;
+            }
+            85% {
+                opacity: 0.75;
+            }
+            100% {
+                transform: translateY(108vh) translateX(45px) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* البطاقة الزجاجية */
+        .glass-card {
+            background: var(--card-glass);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 194, 209, 0.28);
+            box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.8), 0 0 42px rgba(255, 107, 157, 0.18);
+        }
+
+        /* إدارة ظهور المراحل بشكل صريح ومضمون 100% */
+        .stage-panel {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px) scale(0.98);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+            z-index: 10;
+            width: 100%;
+        }
+
+        .stage-panel.is-active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            z-index: 10;
+        }
+
+        /* إطار صورة نانامي الدائري المتوهج */
+        .nanami-portrait-wrap {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            margin: 0 auto;
+            border-radius: 9999px;
+            padding: 5px;
+            background: linear-gradient(135deg, #ff758c 0%, #ff8fab 50%, #ffe5ec 100%);
+            box-shadow: 0 12px 35px rgba(255, 107, 157, 0.42);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
+        }
+
+        @media (min-width: 640px) {
+            .nanami-portrait-wrap {
+                width: 235px;
+                height: 235px;
+            }
+        }
+
+        .nanami-portrait-wrap:hover {
+            transform: scale(1.03);
+            box-shadow: 0 16px 45px rgba(255, 107, 157, 0.58);
+        }
+
+        .nanami-portrait {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            border-radius: 9999px;
+            display: block;
+            background-color: #2b1125;
+        }
+
+        /* نقاط الرقم السري (4 نقاط) */
+        .pin-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 9999px;
+            border: 2px solid rgba(255, 194, 209, 0.5);
+            background-color: transparent;
+            transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .pin-dot.filled {
+            background-color: #ff6b9d;
+            border-color: #ffc2d1;
+            transform: scale(1.22);
+            box-shadow: 0 0 14px rgba(255, 107, 157, 0.85);
+        }
+
+        /* اهتزاز عند إدخال رقم خاطئ */
+        @keyframes gentleShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-10px); }
+            40% { transform: translateX(10px); }
+            60% { transform: translateX(-7px); }
+            80% { transform: translateX(7px); }
+        }
+
+        .shake-pin {
+            animation: gentleShake 0.42s ease-in-out;
+            border-color: #fb7185 !important;
+        }
+
+        /* مؤشر الآلة الكاتبة */
+        .typing-cursor {
+            display: inline-block;
+            width: 3px;
+            height: 1.3em;
+            background-color: #ff6b9d;
+            margin-right: 4px;
+            vertical-align: middle;
+            animation: blinkCursor 0.8s infinite;
+            box-shadow: 0 0 10px #ff6b9d;
+        }
+
+        @keyframes blinkCursor {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+
+        /* موجات الموسيقى */
+        .eq-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: linear-gradient(to top, #ff4d8d, #ffc2d1);
+            height: 7px;
+            animation: equalize 0.95s ease-in-out infinite;
+            animation-play-state: paused;
+        }
+
+        .eq-playing .eq-bar {
+            animation-play-state: running;
+        }
+
+        .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+        .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+        .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+        .eq-bar:nth-child(5) { animation-delay: 0.35s; }
+
+        @keyframes equalize {
+            0%, 100% { height: 7px; }
+            50% { height: 26px; }
+        }
+
+        /* دوران أسطوانة الفينيل */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .vinyl-disc {
+            animation: spinVinyl 6s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .vinyl-disc.is-spinning {
+            animation-play-state: running;
+        }
+
+        .font-english {
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- طبقة بتلات الساكورا والقلوب -->
+    <div id="sakura-container" class="sakura-layer" aria-hidden="true"></div>
+
+    <!-- الحاوية الرئيسية -->
+    <main class="relative z-10 w-full max-w-md mx-auto">
+
+        <!-- =========================================================
+             المرحلة 1: شاشة القفل (#stage-lock)
+        ========================================================== -->
+        <section id="stage-lock" class="stage-panel is-active flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs sm:text-sm font-semibold mb-5">
+                <span>🌸 رسالة خاصة لـ مونتي 🌸</span>
+            </div>
+
+            <!-- صورة نانامي الأولى -->
+            <div class="mb-5 flex flex-col items-center">
+                <div class="nanami-portrait-wrap">
+                    <img
+                        src="https://files.catbox.moe/oonzax.jpg"
+                        alt="Nanami Momozono 1"
+                        class="nanami-portrait"
+                        referrerpolicy="no-referrer"
+                    >
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#240d1f]/90 backdrop-blur-md text-pink-200 text-[11px] px-3 py-0.5 rounded-full border border-pink-400/35 shadow">
+                        Nanami Momozono 🌸
+                    </span>
+                </div>
+            </div>
+
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-white mb-1.5 tracking-wide">
+                أهلاً بيكي يا دبدوبتي 🧸
+            </h1>
+            <p class="text-pink-200/85 text-sm sm:text-base mb-5 leading-relaxed">
+                اكتبي الرقم السري عشان تفتحي الرسالة اللي متشالة ليكي ❤️
+            </p>
+
+            <!-- صندوق النقاط الأربع للرقم السري -->
+            <div id="pin-dots-box" class="w-full py-4 px-6 rounded-2xl bg-black/30 border border-pink-300/25 flex items-center justify-center gap-5 mb-3 transition-colors" dir="ltr">
+                <span class="pin-dot" data-dot="0"></span>
+                <span class="pin-dot" data-dot="1"></span>
+                <span class="pin-dot" data-dot="2"></span>
+                <span class="pin-dot" data-dot="3"></span>
+            </div>
+
+            <!-- رسالة الخطأ -->
+            <p id="pin-error-msg" class="text-rose-400 text-xs sm:text-sm font-bold mb-3 hidden">
+                الرقم السري غلط يا مونتي.. جربي تاني ❤️
+            </p>
+
+            <!-- لوحة الأرقام (0-9 + مسح) -->
+            <div class="grid grid-cols-3 gap-2.5 w-full mt-1" dir="ltr">
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="1">1</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="2">2</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="3">3</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="4">4</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="5">5</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="6">6</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="7">7</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="8">8</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="9">9</button>
+                <button type="button" id="key-clear" class="py-3 rounded-2xl bg-rose-500/20 hover:bg-rose-500/35 active:scale-95 text-pink-200 font-semibold text-sm border border-pink-300/15 transition-all cursor-pointer">مسح</button>
+                <button type="button" class="num-key py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-white font-bold text-xl border border-pink-300/15 transition-all cursor-pointer" data-num="0">0</button>
+                <button type="button" id="key-backspace" class="py-3 rounded-2xl bg-white/10 hover:bg-pink-500/30 active:scale-95 text-pink-200 font-bold text-lg border border-pink-300/15 transition-all cursor-pointer" aria-label="حذف">⌫</button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             المرحلة 2: شاشة رسالة الحب بأنيميشن الكتابة (#stage-message)
+        ========================================================== -->
+        <section id="stage-message" class="stage-panel flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/15 border border-pink-400/30 text-pink-200 text-xs sm:text-sm font-semibold mb-4">
+                <span>💌 كلام من قلبي ليكي يا مونتي</span>
+            </div>
+
+            <!-- صورة نانامي الثانية -->
+            <div class="mb-5 flex flex-col items-center">
+                <div class="nanami-portrait-wrap">
+                    <img
+                        src="https://files.catbox.moe/8axcv8.jpg"
+                        alt="Nanami Momozono 2"
+                        class="nanami-portrait"
+                        referrerpolicy="no-referrer"
+                    >
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#240d1f]/90 backdrop-blur-md text-pink-200 text-[11px] px-3 py-0.5 rounded-full border border-pink-400/35 shadow">
+                        Nanami Momozono 🌸
+                    </span>
+                </div>
+            </div>
+
+            <!-- حاوية النص المكتوب حرفاً بحرف -->
+            <div class="w-full bg-black/35 border border-pink-300/25 rounded-2xl p-5 sm:p-6 text-right min-h-[220px] flex flex-col justify-center shadow-inner">
+                <p class="text-pink-50 text-base sm:text-lg leading-[2.05] font-semibold">
+                    <span id="typewriter-output"></span><span class="typing-cursor"></span>
+                </p>
+            </div>
+
+            <!-- زر "كمّلي المفاجأة ✨" يظهر فور انتهاء الكتابة -->
+            <div id="continue-wrap" class="w-full mt-5 hidden">
+                <button
+                    id="continue-btn"
+                    type="button"
+                    class="w-full py-3.5 px-6 rounded-2xl font-bold text-base sm:text-lg text-white bg-gradient-to-r from-rose-500 via-pink-500 to-fuchsia-500 hover:brightness-110 shadow-lg shadow-pink-500/35 active:scale-[0.98] transition-all cursor-pointer"
+                >
+                    كمّلي المفاجأة ✨
+                </button>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             المرحلة 3: شاشة نانامي الكيوت + Seoul City - JENNIE (#stage-final)
+        ========================================================== -->
+        <section id="stage-final" class="stage-panel flex-col items-center text-center glass-card rounded-3xl p-6 sm:p-8">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pink-500/20 border border-pink-400/35 text-pink-200 text-xs sm:text-sm font-semibold mb-4">
+                <span>بحبك يا مونتي ❤️</span>
+            </div>
+
+            <!-- صورة نانامي الثالثة الكيوت -->
+            <div class="mb-5 flex flex-col items-center">
+                <div class="nanami-portrait-wrap">
+                    <img
+                        src="https://files.catbox.moe/jqgsqh.jpg"
+                        alt="Cute Nanami Momozono 3"
+                        class="nanami-portrait"
+                        referrerpolicy="no-referrer"
+                    >
+                    <span class="absolute -bottom-2 left-1/2 -translate-x-1/2 whitespace-nowrap bg-[#240d1f]/90 backdrop-blur-md text-pink-200 text-[11px] px-3 py-0.5 rounded-full border border-pink-400/35 shadow">
+                        بحبك يا مونتي ❤️
+                    </span>
+                </div>
+            </div>
+
+            <!-- بطاقة مشغل الموسيقى وأسطوانة الفينيل -->
+            <div class="w-full rounded-2xl bg-gradient-to-br from-[#2c1026]/95 to-[#180714]/98 border border-pink-400/35 p-5 text-center shadow-xl">
+                <div class="flex items-center justify-between mb-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-pink-300 bg-pink-500/20 px-3 py-1 rounded-full">
+                        Best Part ✨
+                    </span>
+                    <div id="eq-bars" class="flex items-end gap-1 h-7" aria-hidden="true">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+                </div>
+
+                <!-- أسطوانة الفينيل الدوارة واسم الأغنية -->
+                <div class="flex items-center justify-center gap-4 my-3">
+                    <div id="vinyl-record" class="vinyl-disc w-16 h-16 rounded-full bg-gradient-to-tr from-zinc-950 via-pink-950 to-zinc-900 border-2 border-pink-400/50 flex items-center justify-center shadow-lg shadow-pink-500/25 relative">
+                        <div class="w-5 h-5 rounded-full bg-pink-400 border-2 border-white"></div>
+                    </div>
+                    <div class="text-left" dir="ltr">
+                        <h2 class="font-english text-2xl sm:text-3xl font-semibold text-white tracking-wide leading-none">
+                            Seoul City
+                        </h2>
+                        <p class="text-pink-300 text-xs sm:text-sm font-semibold tracking-widest uppercase mt-1">
+                            JENNIE
+                        </p>
+                    </div>
+                </div>
+
+                <!-- زر التشغيل والإيقاف -->
+                <button
+                    id="music-toggle-btn"
+                    type="button"
+                    class="w-full my-3 py-3 px-4 rounded-xl font-bold text-sm sm:text-base text-white bg-gradient-to-r from-pink-500 to-rose-500 hover:brightness-110 shadow-md shadow-pink-500/30 flex items-center justify-center gap-2 transition-all cursor-pointer"
+                >
+                    <span id="music-icon">▶️</span>
+                    <span id="music-label">تشغيل Seoul City — JENNIE</span>
+                </button>
+                <p id="music-status" class="text-[11px] text-pink-200/75 mb-3">
+                    جاري تجهيز الأغنية 🎧
+                </p>
+
+                <!-- عنصر الصوت -->
+                <audio id="seoul-player" preload="auto" loop playsinline></audio>
+
+                <!-- كلمات الأغنية (Best Part) -->
+                <div dir="ltr" class="bg-black/35 border border-pink-300/15 rounded-xl p-4 mb-3">
+                    <p class="font-english italic text-pink-100 text-base sm:text-lg leading-relaxed">
+                        "Apple of, of my eye, pick me up<br>
+                        Flying lights, paradise<br>
+                        In Seoul city, I see your soul<br>
+                        Seoul city, I see your soul"
+                    </p>
+                </div>
+
+                <p class="text-pink-200/95 text-xs sm:text-sm leading-relaxed font-semibold">
+                    ربنا يخليكي ليا يا مونتي يا دبدوبتي ❤️
+                </p>
+            </div>
+
+            <!-- زر إعادة القراءة -->
+            <button
+                id="restart-btn"
+                type="button"
+                class="mt-5 text-xs sm:text-sm text-pink-300/80 hover:text-pink-200 underline underline-offset-4 transition-colors cursor-pointer"
+            >
+                إعادة قراءة الرسالة من الأول ↺
+            </button>
+        </section>
+
+    </main>
+
+    <script>
+        (function () {
+            "use strict";
+
+            // الإعدادات والرسالة المطلوبة بالضبط
+            const PASSCODE = "2003";
+            const LOVE_MESSAGE = "انا عمري م حبيت زيك و مش هحب زيك و اتمني نفضل مع بعض علطول و مش نبعد عن بعض و اتمني تعملي موف اون بسرعه عشان مش هحبك من طرف واحد مش هسيبك غير لما تحبيني و ربنا يخليكي ليا وانا محظوظ فشخ اني عرفتك ي مونتي ي دبدوبتي ي احلي حاجه دخلت ف حياتي";
+
+            // مراجع المراحل الثلاث
+            const stageLock = document.getElementById("stage-lock");
+            const stageMessage = document.getElementById("stage-message");
+            const stageFinal = document.getElementById("stage-final");
+
+            // مراجع المرحلة 1 (شاشة القفل)
+            const pinDotsBox = document.getElementById("pin-dots-box");
+            const pinDots = document.querySelectorAll(".pin-dot");
+            const pinErrorMsg = document.getElementById("pin-error-msg");
+            const numKeys = document.querySelectorAll(".num-key");
+            const keyClear = document.getElementById("key-clear");
+            const keyBackspace = document.getElementById("key-backspace");
+
+            // مراجع المرحلة 2 (الآلة الكاتبة)
+            const typewriterOutput = document.getElementById("typewriter-output");
+            const continueWrap = document.getElementById("continue-wrap");
+            const continueBtn = document.getElementById("continue-btn");
+
+            // مراجع المرحلة 3 (المشغل الصوتي)
+            const seoulPlayer = document.getElementById("seoul-player");
+            const musicToggleBtn = document.getElementById("music-toggle-btn");
+            const musicIcon = document.getElementById("music-icon");
+            const musicLabel = document.getElementById("music-label");
+            const musicStatus = document.getElementById("music-status");
+            const vinylRecord = document.getElementById("vinyl-record");
+            const eqBars = document.getElementById("eq-bars");
+            const restartBtn = document.getElementById("restart-btn");
+
+            // متغيرات الحالة
+            let enteredPin = "";
+            let typingInterval = null;
+            let autoTransitionTimeout = null;
+            let audioPrepared = false;
+            let audioContextUnlocked = false;
+
+            // =========================================================
+            // 1. بتلات الساكورا المتساقطة
+            // =========================================================
+            function initSakuraPetals() {
+                const container = document.getElementById("sakura-container");
+                if (!container) return;
+                const symbols = ["🌸", "❤️", "✨", "🌷", "💖"];
+                for (let i = 0; i < 24; i++) {
+                    const petal = document.createElement("span");
+                    petal.className = "petal";
+                    petal.textContent = symbols[i % symbols.length];
+                    petal.style.left = (Math.random() * 100) + "%";
+                    petal.style.fontSize = (14 + Math.random() * 14) + "px";
+                    petal.style.animationDuration = (7 + Math.random() * 8) + "s";
+                    petal.style.animationDelay = (Math.random() * 6) + "s";
+                    container.appendChild(petal);
+                }
+            }
+
+            // =========================================================
+            // 2. دالة التنقل الآمن والصريح بين المراحل (بدون شاشة سوداء)
+            // =========================================================
+            function activateStage(targetStage) {
+                const allStages = [stageLock, stageMessage, stageFinal];
+                allStages.forEach(function (panel) {
+                    if (!panel) return;
+                    if (panel === targetStage) {
+                        panel.style.display = "flex";
+                        panel.style.zIndex = "10";
+                        // إجبار المتصفح على إعادة الرسم لتفعيل الانتقال السلس
+                        void panel.offsetWidth;
+                        panel.classList.add("is-active");
+                        panel.style.opacity = "1";
+                    } else {
+                        panel.classList.remove("is-active");
+                        panel.style.opacity = "0";
+                        panel.style.display = "none";
+                        panel.style.zIndex = "1";
+                    }
+                });
+            }
+
+            // =========================================================
+            // 3. تهيئة الصوت وتشغيل Seoul City — JENNIE بأمان تام
+            // =========================================================
+            function unlockMobileAudio() {
+                if (audioContextUnlocked) return;
+                try {
+                    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                    if (AudioCtx) {
+                        const ctx = new AudioCtx();
+                        if (ctx.state === "suspended") {
+                            ctx.resume();
+                        }
+                    }
+                    audioContextUnlocked = true;
+                } catch (e) {
+                    // تجاهل أي قيود من المتصفح بأمان
+                }
+            }
+
+            async function fetchSeoulCityTrack() {
+                if (audioPrepared && seoulPlayer && seoulPlayer.src) return;
+                try {
+                    const url = "https://itunes.apple.com/search?term=Seoul+City+JENNIE&entity=song&limit=5";
+                    const response = await fetch(url);
+                    if (!response.ok) throw new Error("iTunes API unavailable");
+                    const data = await response.json();
+                    const results = Array.isArray(data.results) ? data.results : [];
+
+                    const exactMatch = results.find(function (track) {
+                        const tName = (track.trackName || "").toLowerCase();
+                        const aName = (track.artistName || "").toLowerCase();
+                        return tName.includes("seoul city") && aName.includes("jennie") && track.previewUrl;
+                    });
+
+                    const fallbackMatch = results.find(function (track) {
+                        return Boolean(track.previewUrl);
+                    });
+
+                    const chosen = exactMatch || fallbackMatch;
+                    if (chosen && chosen.previewUrl && seoulPlayer) {
+                        seoulPlayer.src = chosen.previewUrl;
+                        seoulPlayer.load();
+                        audioPrepared = true;
+                        if (musicStatus) {
+                            musicStatus.textContent = "جاهزة للتشغيل: Seoul City — JENNIE 🎶";
+                        }
+                    }
+                } catch (err) {
+                    if (musicStatus) {
+                        musicStatus.textContent = "اضغطي على زر التشغيل لسماع Seoul City 🎧";
+                    }
+                }
+            }
+
+            function updateMusicVisuals(isPlaying) {
+                if (isPlaying) {
+                    if (vinylRecord) vinylRecord.classList.add("is-spinning");
+                    if (eqBars) eqBars.classList.add("eq-playing");
+                    if (musicIcon) musicIcon.textContent = "⏸️";
+                    if (musicLabel) musicLabel.textContent = "إيقاف مؤقت";
+                    if (musicStatus) musicStatus.textContent = "شغالة دلوقتي: Seoul City — JENNIE ✨";
+                } else {
+                    if (vinylRecord) vinylRecord.classList.remove("is-spinning");
+                    if (eqBars) eqBars.classList.remove("eq-playing");
+                    if (musicIcon) musicIcon.textContent = "▶️";
+                    if (musicLabel) musicLabel.textContent = "تشغيل Seoul City — JENNIE";
+                }
+            }
+
+            async function startMusicPlayback() {
+                try {
+                    await fetchSeoulCityTrack();
+                    if (seoulPlayer && seoulPlayer.src) {
+                        seoulPlayer.volume = 0.95;
+                        await seoulPlayer.play();
+                        updateMusicVisuals(true);
+                    }
+                } catch (err) {
+                    updateMusicVisuals(false);
+                    if (musicStatus) {
+                        musicStatus.textContent = "اضغطي على زر التشغيل لسماع الأغنية 🎧";
+                    }
+                }
+            }
+
+            if (musicToggleBtn) {
+                musicToggleBtn.addEventListener("click", async function () {
+                    unlockMobileAudio();
+                    try {
+                        if (seoulPlayer && !seoulPlayer.paused) {
+                            seoulPlayer.pause();
+                            updateMusicVisuals(false);
+                        } else {
+                            await startMusicPlayback();
+                        }
+                    } catch (err) {
+                        updateMusicVisuals(false);
+                    }
+                });
+            }
+
+            if (seoulPlayer) {
+                seoulPlayer.addEventListener("play", function () {
+                    updateMusicVisuals(true);
+                });
+                seoulPlayer.addEventListener("pause", function () {
+                    updateMusicVisuals(false);
+                });
+            }
+
+            // =========================================================
+            // 4. منطق المرحلة 1: لوحة الأرقام والباسورد 2003
+            // =========================================================
+            function renderPinDots() {
+                pinDots.forEach(function (dot, index) {
+                    if (index < enteredPin.length) {
+                        dot.classList.add("filled");
+                    } else {
+                        dot.classList.remove("filled");
+                    }
+                });
+            }
+
+            function handleDigitInput(digit) {
+                unlockMobileAudio();
+                if (enteredPin.length >= 4) return;
+
+                enteredPin += String(digit);
+                if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                renderPinDots();
+
+                if (enteredPin.length === 4) {
+                    if (enteredPin === PASSCODE) {
+                        // تجهيز الأغنية مسبقاً أثناء الكتابة
+                        fetchSeoulCityTrack();
+                        setTimeout(function () {
+                            activateStage(stageMessage);
+                            beginTypewriter();
+                        }, 220);
+                    } else {
+                        if (pinErrorMsg) pinErrorMsg.classList.remove("hidden");
+                        if (pinDotsBox) {
+                            pinDotsBox.classList.remove("shake-pin");
+                            void pinDotsBox.offsetWidth;
+                            pinDotsBox.classList.add("shake-pin");
+                        }
+                        setTimeout(function () {
+                            enteredPin = "";
+                            renderPinDots();
+                        }, 450);
+                    }
+                }
+            }
+
+            numKeys.forEach(function (btn) {
+                btn.addEventListener("click", function () {
+                    const digit = btn.getAttribute("data-num");
+                    if (digit !== null) {
+                        handleDigitInput(digit);
+                    }
+                });
+            });
+
+            if (keyClear) {
+                keyClear.addEventListener("click", function () {
+                    enteredPin = "";
+                    if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                    renderPinDots();
+                });
+            }
+
+            if (keyBackspace) {
+                keyBackspace.addEventListener("click", function () {
+                    enteredPin = enteredPin.slice(0, -1);
+                    if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                    renderPinDots();
+                });
+            }
+
+            // دعم لوحة المفاتيح الفعلية أيضاً
+            document.addEventListener("keydown", function (e) {
+                if (!stageLock || !stageLock.classList.contains("is-active")) return;
+                if (e.key >= "0" && e.key <= "9") {
+                    handleDigitInput(e.key);
+                } else if (e.key === "Backspace") {
+                    enteredPin = enteredPin.slice(0, -1);
+                    if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                    renderPinDots();
+                } else if (e.key === "Escape") {
+                    enteredPin = "";
+                    if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                    renderPinDots();
+                }
+            });
+
+            // =========================================================
+            // 5. منطق المرحلة 2: أنيميشن الكتابة والانتقال للمرحلة 3
+            // =========================================================
+            function openFinalStage() {
+                if (autoTransitionTimeout) {
+                    clearTimeout(autoTransitionTimeout);
+                    autoTransitionTimeout = null;
+                }
+                activateStage(stageFinal);
+                startMusicPlayback();
+            }
+
+            function beginTypewriter() {
+                if (typingInterval) {
+                    clearInterval(typingInterval);
+                    typingInterval = null;
+                }
+                if (autoTransitionTimeout) {
+                    clearTimeout(autoTransitionTimeout);
+                    autoTransitionTimeout = null;
+                }
+
+                if (typewriterOutput) typewriterOutput.textContent = "";
+                if (continueWrap) continueWrap.classList.add("hidden");
+
+                let charIndex = 0;
+                const charDelayMs = 52;
+
+                typingInterval = setInterval(function () {
+                    if (charIndex < LOVE_MESSAGE.length) {
+                        if (typewriterOutput) {
+                            typewriterOutput.textContent += LOVE_MESSAGE.charAt(charIndex);
+                        }
+                        charIndex++;
+                    } else {
+                        clearInterval(typingInterval);
+                        typingInterval = null;
+
+                        if (continueWrap) {
+                            continueWrap.classList.remove("hidden");
+                        }
+
+                        autoTransitionTimeout = setTimeout(function () {
+                            openFinalStage();
+                        }, 2500);
+                    }
+                }, charDelayMs);
+            }
+
+            if (continueBtn) {
+                continueBtn.addEventListener("click", function () {
+                    unlockMobileAudio();
+                    openFinalStage();
+                });
+            }
+
+            // =========================================================
+            // 6. إعادة التجربة من البداية
+            // =========================================================
+            if (restartBtn) {
+                restartBtn.addEventListener("click", function () {
+                    if (typingInterval) clearInterval(typingInterval);
+                    if (autoTransitionTimeout) clearTimeout(autoTransitionTimeout);
+
+                    try {
+                        if (seoulPlayer) {
+                            seoulPlayer.pause();
+                            seoulPlayer.currentTime = 0;
+                        }
+                    } catch (e) {}
+
+                    updateMusicVisuals(false);
+                    enteredPin = "";
+                    renderPinDots();
+                    if (pinErrorMsg) pinErrorMsg.classList.add("hidden");
+                    activateStage(stageLock);
+                });
+            }
+
+            // التشغيل الأولي عند تحميل الصفحة
+            initSakuraPetals();
+            activateStage(stageLock);
+            fetchSeoulCityTrack();
+        })();
+    </script>
+</body>
+</html>
